@@ -409,3 +409,5 @@ section{
 .cta-secondary:hover{background:rgba(255,255,255,.08)}
 .cta:focus-visible{outline:2px solid #fff;outline-offset:3px}
 @media (max-width:420px){.hero-actions .cta{width:100%}}
+
+.menu a.shop-nav-link{color:var(--accent);font-weight:700;border:1px solid rgba(96,165,250,.4)}

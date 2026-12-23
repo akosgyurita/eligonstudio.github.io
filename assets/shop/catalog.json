@@ -1,0 +1,61 @@
+[
+  {
+    "id": "name-keychain",
+    "price": 350,
+    "bundleQty": 5,
+    "bundlePrice": 1490,
+    "name": {
+      "sr": "Personalizovani privezak za ključeve",
+      "hu": "Névre szóló kulcstartó",
+      "en": "Personalised name keychain"
+    },
+    "description": {
+      "sr": "Privezak sa imenom ili kratkim tekstom. U napomeni navedite tekst i željene boje.",
+      "hu": "Kulcstartó névvel vagy rövid felirattal. A megjegyzésben add meg a feliratot és a kívánt színeket.",
+      "en": "A keychain with your name or short text. Specify the text and preferred colours in the note."
+    },
+    "image": "assets/img/shop/name-keychain.svg"
+  },
+  {
+    "id": "cable-winder",
+    "price": 470,
+    "name": {
+      "sr": "Namotač USB kabla",
+      "hu": "Feltekerhető kábelrendező",
+      "en": "USB cable winder"
+    },
+    "description": {
+      "sr": "Kompaktni organizator za odlaganje USB kablova. Pogodnost za vaš kabl potvrđujemo pre izrade.",
+      "hu": "Kompakt feltekerhető USB-kábelrendező. A kábeledhez való megfelelést gyártás előtt egyeztetjük.",
+      "en": "Compact cable organiser for storing USB cables. We confirm compatibility with your cable before printing."
+    },
+    "image": "assets/img/shop/cable-winder.svg",
+    "credit": {
+      "designer": "squinn",
+      "url": "https://makerworld.com/en/models/13849-portable-cable-organizer-winder",
+      "license": "CC BY 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/"
+    }
+  },
+  {
+    "id": "drawer-organiser",
+    "price": 890,
+    "name": {
+      "sr": "Gridfinity organizator za fioku · 4 kom.",
+      "hu": "Gridfinity fiókrendező · 4 db",
+      "en": "Gridfinity drawer organiser · 4 pcs"
+    },
+    "description": {
+      "sr": "Dve kutije 42×42 mm i dve 84×42 mm, visine 42 mm. Osnovna ploča nije uključena.",
+      "hu": "Két 42×42 mm-es és két 84×42 mm-es, 42 mm magas tárolódoboz. Az alaplap nem része a szettnek.",
+      "en": "Two 42×42 mm and two 84×42 mm bins, 42 mm high. Baseplate not included."
+    },
+    "image": "assets/img/shop/drawer-organiser.svg",
+    "credit": {
+      "designer": "GlennovitS 3D",
+      "url": "https://makerworld.com/en/models/147243-gridfinity-box-classic-system-organizer-boxes",
+      "license": "CC BY 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/"
+    }
+  }
+]
