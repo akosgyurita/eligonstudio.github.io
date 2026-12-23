@@ -1,0 +1,14 @@
+<!doctype html>
+<html lang="hu" data-shop-lang="hu">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
+<title>Webshop | EliGon Studio</title><link rel="stylesheet" href="../../assets/css/style.css"><link rel="stylesheet" href="../../assets/shop/shop.css"></head>
+<body><header><div class="container nav"><a class="brand" href="../"><img src="../../assets/img/logo1.svg" alt="">EliGon Studio</a><a class="cta cta-secondary" href="../">Kezdőlap</a><div class="lang"><a href="../../sr/shop/">SR</a><a href="../../hu/shop/" class="active" aria-current="page">HU</a><a href="../../en/shop/">EN</a></div></div></header>
+<main class="container"><section class="shop-intro"><p class="kicker">EliGon Studio · Webshop</p><h1 class="h1">3D nyomtatott termékek</h1><p>Válaszd ki a termékeket és a darabszámot, majd küldj rendelési igényt. Az elérhetőséget, árat és szállítást visszaigazoljuk.</p></section>
+<div class="shop-layout"><section id="products" class="shop-products" aria-live="polite"></section><aside class="card shop-cart" aria-label="Kosár">
+<h2>Kosár (<span id="cart-count">0</span>)</h2><div id="cart-list" aria-live="polite"></div>
+<div class="shop-total"><span>Termékek részösszege</span><strong id="cart-total">0 RSD</strong></div>
+<label for="order-note">Megjegyzés (opcionális)</label><textarea id="order-note" rows="2" maxlength="500"></textarea>
+<p class="shop-fineprint">Az érdeklődés nem fizetési kötelezettséggel járó rendelés. Szállítás, határidő és fizetési mód visszaigazolás után.</p><button id="order-request" type="button" class="cta cta-primary" disabled>Rendelési igény e-mailben</button>
+<button id="copy-request" type="button" class="shop-copy" disabled>Igény másolása</button>
+<label for="order-preview">Rendelési igény szövege</label><textarea id="order-preview" rows="5" readonly></textarea><p id="shop-status" role="status"></p>
+</aside></div></main><footer>© EliGon Studio</footer><script src="../../assets/shop/cart.js" defer></script><script src="../../assets/shop/shop.js" defer></script></body></html>
