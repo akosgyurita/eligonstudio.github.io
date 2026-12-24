@@ -7,14 +7,19 @@
 <link rel="alternate" hreflang="en" href="https://eligonstudio.com/en/shop/">
 <link rel="alternate" hreflang="x-default" href="https://eligonstudio.com/sr/shop/">
 
-<title>Shop | EliGon Studio</title><link rel="stylesheet" href="../../assets/css/style.css"><link rel="stylesheet" href="../../assets/shop/shop.css?v=20261223"></head>
+<title>Shop | EliGon Studio</title><link rel="stylesheet" href="../../assets/css/style.css"><link rel="stylesheet" href="../../assets/shop/shop.css?v=20261224"></head>
 <body><header><div class="container nav"><a class="brand" href="../"><img src="../../assets/img/logo1.svg" alt="">EliGon Studio</a><a class="cta cta-secondary" href="../">Home</a><div class="lang"><a href="../../sr/shop/">SR</a><a href="../../hu/shop/">HU</a><a href="../../en/shop/" class="active" aria-current="page">EN</a></div></div></header>
 <main class="container"><section class="shop-intro"><p class="kicker">EliGon Studio · Shop</p><h1 class="h1">3D printed products</h1><p>Choose products and quantities, then send an inquiry. We confirm availability, price and delivery before agreeing the order.</p><p class="shop-made">Made on request. The illustrations are not actual product photographs; appearance, colours and lead time are confirmed before printing.</p><a class="cta cta-secondary shop-cart-jump" href="#shop-cart">Go to cart (<span id="jump-count">0</span>)</a></section>
 <div class="shop-layout"><section id="products" class="shop-products" aria-live="polite"></section><aside id="shop-cart" class="card shop-cart" aria-label="Cart">
 <h2>Cart (<span id="cart-count">0</span>)</h2><div id="cart-list" aria-live="polite"></div>
 <div class="shop-total"><span>Product subtotal</span><strong id="cart-total">0 RSD</strong></div>
-<label for="order-note">Note (optional)</label><textarea id="order-note" rows="3" maxlength="500" placeholder="Name/text, preferred colours, details…"></textarea>
+<p class="shop-shipping-note">Shipping is not included.</p>
+<fieldset id="keychain-details" class="shop-personalization" hidden><legend>Keychain text and colours (optional)</legend>
+<p class="shop-fineprint" id="keychain-help">List the text and preferred colours for each keychain on a separate line. We confirm details before printing.</p>
+<textarea id="keychain-text" aria-label="Keychain text and colours (optional)" aria-describedby="keychain-help" rows="3" maxlength="320" placeholder="ANNA – blue/white&#10;LEO – red/white"></textarea></fieldset>
+<label for="order-note">Note (optional)</label><textarea id="order-note" rows="3" maxlength="500" placeholder="Other details, postal code or preferred shipping method…"></textarea>
 <p class="shop-fineprint">An inquiry is not a binding order. Shipping, lead time and payment method are confirmed before agreement.</p><button id="order-request" type="button" class="cta cta-primary" disabled>Send inquiry by email</button>
 <button id="copy-request" type="button" class="shop-copy" disabled>Copy inquiry</button>
 <label for="order-preview">Inquiry text</label><textarea id="order-preview" rows="5" readonly></textarea><p id="shop-status" role="status"></p>
-</aside></div></main><footer>© EliGon Studio · Contact: <a href="mailto:info@eligonstudio.com">info@eligonstudio.com</a></footer><script src="../../assets/shop/cart.js?v=20261223" defer></script><script src="../../assets/shop/shop.js?v=20261223" defer></script></body></html>
+</aside></div>
+<a href="#shop-cart" id="mobile-cart" class="mobile-cart-summary" hidden><span>Cart (<span id="mobile-cart-count">0</span>)</span><strong id="mobile-cart-total">0 RSD</strong><span aria-hidden="true">→</span></a></main><footer>© EliGon Studio · Contact: <a href="mailto:info@eligonstudio.com">info@eligonstudio.com</a></footer><script src="../../assets/shop/cart.js?v=20261223" defer></script><script src="../../assets/shop/shop.js?v=20261224" defer></script></body></html>

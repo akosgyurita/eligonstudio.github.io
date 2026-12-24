@@ -7,19 +7,25 @@
     en:{add:'Add to cart',empty:'Your cart is empty.',catalogEmpty:'Products will be available soon. For a custom 3D project, send an inquiry.',error:'The catalog is unavailable. Please try again later.',remove:'Remove',quantity:'Quantity',subject:'Order inquiry – EliGon Studio',greeting:'Hello! I am interested in the following products:',total:'Product subtotal',notes:'Please confirm availability, price, lead time, payment and shipping costs.',note:'Note',request:'Send inquiry by email',copied:'Inquiry copied.',copy:'Copy inquiry',copyFailed:'Copy failed. Select and copy the text manually.',notSent:'Your email app opens; you must send the message yourself. This is not a confirmed order.'}
   }[lang];
   const labels={sr:{illustration:'Ilustracija',credit:'Dizajn',bundle:'5 kom.',added:'Dodato u korpu'},hu:{illustration:'Illusztráció',credit:'Tervező',bundle:'5 db',added:'Kosárba helyezve'},en:{illustration:'Illustration',credit:'Design',bundle:'5 pcs',added:'Added to cart'}}[lang];
+  const personalizationLabel={"sr": "Tekst i boje privezaka", "hu": "Kulcstartók felirata és színe", "en": "Keychain text and colours"}[lang];
   const A=window.EliGonCart,key='eligon-shop-cart-v1',catalog=document.querySelector('#products'),cartList=document.querySelector('#cart-list'),amount=document.querySelector('#cart-total'),count=document.querySelector('#cart-count'),request=document.querySelector('#order-request'),copyBtn=document.querySelector('#copy-request'),notes=document.querySelector('#order-note'),preview=document.querySelector('#order-preview'),status=document.querySelector('#shop-status');
+  const details=document.querySelector('#keychain-details'),keychainText=document.querySelector('#keychain-text'),mobileCart=document.querySelector('#mobile-cart'),mobileCount=document.querySelector('#mobile-cart-count'),mobileAmount=document.querySelector('#mobile-cart-total'),cartPanel=document.querySelector('#shop-cart');
+  let cartVisible=false;
+  function updateMobileCart(){mobileCart.hidden=cartVisible||!A.rows(cart,products).length;}
   const money=n=>new Intl.NumberFormat(lang==='sr'?'sr-Latn-RS':lang==='hu'?'hu-HU':'en-GB',{maximumFractionDigits:0}).format(n)+' RSD';
   let products=[],cart={};
+  if('IntersectionObserver' in window)new IntersectionObserver(entries=>{cartVisible=entries[0].isIntersecting;updateMobileCart();},{threshold:0}).observe(cartPanel);
   const el=(tag,text,cls)=>{const x=document.createElement(tag);if(text!==undefined)x.textContent=text;if(cls)x.className=cls;return x};
   function loadCart(){try{return JSON.parse(localStorage.getItem(key)||'{}')}catch{return {}}}
   function save(){try{localStorage.setItem(key,JSON.stringify(cart))}catch{}}
   function change(id,n){cart=A.setQty(cart,id,n,products);save();renderCart();}
-  function orderText(){return [copy.greeting,...A.rows(cart,products).map(r=>r.quantity+' × '+r.product.name[lang]+' ('+r.product.id+') – '+money(r.subtotal)),copy.total+': '+money(A.total(cart,products)),notes.value.trim()?copy.note+': '+notes.value.trim():'',copy.notes].filter(Boolean).join('\n');}
+  function orderText(){return [copy.greeting,...A.rows(cart,products).map(r=>r.quantity+' × '+r.product.name[lang]+' ('+r.product.id+') – '+money(r.subtotal)),copy.total+': '+money(A.total(cart,products)),cart['name-keychain']&&keychainText.value.trim()?personalizationLabel+':\n'+keychainText.value.trim():'',notes.value.trim()?copy.note+': '+notes.value.trim():'',copy.notes].filter(Boolean).join('\n');}
   function updateRequest(){
+    details.hidden=!cart['name-keychain'];
     const enabled=A.rows(cart,products).length>0;request.disabled=!enabled;copyBtn.disabled=!enabled;preview.value=enabled?orderText():'';
   }
   function renderCart(){
-    const rows=A.rows(cart,products);cartList.replaceChildren();count.textContent=String(rows.reduce((s,r)=>s+r.quantity,0));amount.textContent=money(A.total(cart,products));document.querySelector('#jump-count').textContent=count.textContent;
+    const rows=A.rows(cart,products);cartList.replaceChildren();count.textContent=String(rows.reduce((s,r)=>s+r.quantity,0));amount.textContent=money(A.total(cart,products));document.querySelector('#jump-count').textContent=count.textContent;mobileCount.textContent=count.textContent;mobileAmount.textContent=amount.textContent;updateMobileCart();
     if(!rows.length)cartList.append(el('p',copy.empty));
     for(const {product:p,quantity,subtotal} of rows){
       const row=el('div',undefined,'shop-cart-row'),title=el('strong',p.name[lang]),sub=el('span',money(subtotal),'shop-row-subtotal'),controls=el('div',undefined,'shop-quantity'),minus=el('button','−'),q=el('span',String(quantity)),plus=el('button','+'),remove=el('button',copy.remove,'shop-remove');
@@ -41,7 +47,8 @@
     }
   }
   notes.addEventListener('input',updateRequest);
+  keychainText.addEventListener('input',updateRequest);
   request.onclick=()=>{if(request.disabled)return;status.textContent=copy.notSent;location.href='mailto:info@eligonstudio.com?subject='+encodeURIComponent(copy.subject)+'&body='+encodeURIComponent(orderText())};
   copyBtn.onclick=async()=>{if(copyBtn.disabled)return;try{await navigator.clipboard.writeText(orderText());status.textContent=copy.copied}catch{preview.focus();preview.select();status.textContent=copy.copyFailed}};
-  fetch('../../assets/shop/catalog.json?v=20261223').then(r=>{if(!r.ok)throw Error('catalog');return r.json()}).then(data=>{products=A.validCatalog(data);cart=A.sanitize(loadCart(),products);save();renderProducts();renderCart()}).catch(()=>{catalog.replaceChildren(el('p',copy.error));renderCart()});
+  fetch('../../assets/shop/catalog.json?v=20261224').then(r=>{if(!r.ok)throw Error('catalog');return r.json()}).then(data=>{products=A.validCatalog(data);cart=A.sanitize(loadCart(),products);save();renderProducts();renderCart()}).catch(()=>{catalog.replaceChildren(el('p',copy.error));renderCart()});
 })();

@@ -24,3 +24,15 @@
 #shop-cart{scroll-margin-top:105px}
 .shop-cart button:focus-visible,.shop-product button:focus-visible,.shop-cart-jump:focus-visible{outline:3px solid #93c5fd;outline-offset:3px}
 @media(max-width:460px){body:has(.shop-intro) .nav{padding:12px 14px;gap:8px}.shop-intro .h1{font-size:32px}.shop-cart-jump{display:inline-flex}}
+
+/* Keep custom print instructions local to the draft; hide controls if absent. */
+.shop-personalization{display:grid;gap:8px;min-width:0;margin:4px 0;padding:12px;border:1px solid rgba(96,165,250,.45);border-radius:10px}
+.shop-personalization legend{padding:0 5px;font-weight:700;color:var(--text);font-size:14px}
+.shop-personalization .shop-fineprint{margin:0;color:var(--muted)}
+.shop-personalization[hidden],.mobile-cart-summary[hidden]{display:none}
+.shop-shipping-note{font-size:13px;color:var(--muted);margin:0}
+.shop-cart textarea:focus-visible,.mobile-cart-summary:focus-visible{outline:2px solid #93c5fd;outline-offset:2px}
+.mobile-cart-summary{display:none}
+@media(max-width:760px){
+  .mobile-cart-summary:not([hidden]){display:flex;align-items:center;justify-content:space-between;gap:8px;position:fixed;bottom:max(12px,env(safe-area-inset-bottom));left:12px;right:12px;padding:14px 16px;border:1px solid #93c5fd;border-radius:12px;background:#60a5fa;color:#0b0f17;font-size:16px;font-weight:700;z-index:20;box-shadow:0 5px 18px rgba(0,0,0,.55)}
+}
