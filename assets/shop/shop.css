@@ -36,3 +36,7 @@
 @media(max-width:760px){
   .mobile-cart-summary:not([hidden]){display:flex;align-items:center;justify-content:space-between;gap:8px;position:fixed;bottom:max(12px,env(safe-area-inset-bottom));left:12px;right:12px;padding:14px 16px;border:1px solid #93c5fd;border-radius:12px;background:#60a5fa;color:#0b0f17;font-size:16px;font-weight:700;z-index:20;box-shadow:0 5px 18px rgba(0,0,0,.55)}
 }
+
+.shop-draft-help{margin:0;color:var(--muted)}
+#clear-draft{justify-self:start}
+.shop-cart textarea:disabled{opacity:.65;cursor:not-allowed}
