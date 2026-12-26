@@ -411,3 +411,18 @@ section{
 @media (max-width:420px){.hero-actions .cta{width:100%}}
 
 .menu a.shop-nav-link{color:var(--accent);font-weight:700;border:1px solid rgba(96,165,250,.4)}
+
+/* Example application: custom 5S tool holder, not a catalogue item. */
+.concept-card{margin-top:18px;display:grid;grid-template-columns:minmax(0, .9fr) minmax(0, 1.1fr);gap:24px;align-items:center;scroll-margin-top:100px}
+.concept-figure{margin:0;min-width:0}
+.concept-figure img{width:100%;border-radius:14px}
+.concept-figure figcaption{font-size:13px;color:var(--muted);margin-top:8px;text-align:center}
+.concept-copy{min-width:0}
+.concept-kicker{color:#93c5fd;font-size:13px;font-weight:700;letter-spacing:.04em}
+.concept-copy h3{font-size:clamp(21px,2.6vw,27px);line-height:1.25;margin:0 0 12px}
+.concept-list-title{color:var(--text);font-weight:600;margin:14px 0 5px}
+.concept-list{color:var(--muted);padding-left:21px;margin:0 0 18px;line-height:1.6}
+.concept-list li+li{margin-top:4px}
+.concept-note{font-size:13px;margin:9px 0 0}
+@media(max-width:760px){.concept-card{grid-template-columns:minmax(0,1fr);gap:16px}.concept-figure{max-width:480px;margin:auto}}
+@media(max-width:420px){.concept-card .cta{width:100%;text-align:center}}
