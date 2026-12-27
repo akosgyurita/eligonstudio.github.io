@@ -18,7 +18,7 @@
   <link rel="alternate" hreflang="x-default" href="https://eligonstudio.com/" />
 
   <!-- STYLES -->
-  <link rel="stylesheet" href="../assets/css/style.css?v=20261226"/>
+  <link rel="stylesheet" href="../assets/css/style.css?v=20261227"/>
 </head>
 
 <body>
@@ -152,12 +152,12 @@
     <h2>Gallery</h2>
     <p>A selection of my work. Click images to open larger view.</p>
 
-    <div class="filters" aria-label="Gallery filters">
-      <button class="f-btn active" type="button" data-filter="all">All</button>
-      <button class="f-btn" type="button" data-filter="cad">3D CAD</button>
-      <button class="f-btn" type="button" data-filter="print">3D printing</button>
-      <button class="f-btn" type="button" data-filter="scan">3D scan</button>
-      <button class="f-btn" type="button" data-filter="pbi">Power BI</button>
+    <div class="filters" role="group" aria-label="Gallery filters">
+      <button class="f-btn active" type="button" data-filter="all" aria-pressed="true">All</button>
+      <button class="f-btn" type="button" data-filter="cad" aria-pressed="false">3D CAD</button>
+      <button class="f-btn" type="button" data-filter="print" aria-pressed="false">3D printing</button>
+      <button class="f-btn" type="button" data-filter="scan" aria-pressed="false">3D scan</button>
+      <button class="f-btn" type="button" data-filter="pbi" aria-pressed="false">Power BI</button>
     </div>
 
     <div class="gallery">
@@ -291,10 +291,10 @@
   </section>
 
   <!-- LIGHTBOX -->
-  <div class="lightbox" id="lightbox" hidden>
-    <button class="lb-close" type="button" aria-label="Close">×</button>
+  <dialog class="lightbox" id="lightbox" aria-label="Enlarged gallery image">
+    <button class="lb-close" type="button" aria-label="Close image" autofocus>×</button>
     <img class="lb-img" alt="">
-  </div>
+  </dialog>
 
 </main>
 
@@ -302,7 +302,7 @@
   © <span id="y"></span> EliGon Studio
 </footer>
 
-<script src="../assets/js/script.js" defer></script>
+<script src="../assets/js/script.js?v=20261227" defer></script>
 <script>
   document.getElementById('y').textContent = new Date().getFullYear();
 </script>

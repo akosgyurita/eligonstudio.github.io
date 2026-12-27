@@ -45,7 +45,10 @@
   if (btns.length === 0 || items.length === 0) return;
 
   function setActive(btn){
-    btns.forEach(b => b.classList.toggle("active", b === btn));
+    btns.forEach(b => {
+      b.classList.toggle("active", b === btn);
+      b.setAttribute("aria-pressed", String(b === btn));
+    });
   }
 
   function apply(filter){
@@ -81,39 +84,64 @@
   const lbImg = lb.querySelector(".lb-img");
   const closeBtn = lb.querySelector(".lb-close");
 
-  function open(src, alt) {
-    lbImg.src = src;
-    lbImg.alt = alt || "";
-    lb.hidden = false;
+  let opener = null;
+  let previousOverflow = "";
+
+  function open(link) {
+    if (lb.open) return;
+    opener = link;
+    const img = link.querySelector("img");
+    lbImg.src = link.href;
+    lbImg.alt = img?.alt || "";
+    previousOverflow = document.body.style.overflow;
+    lb.showModal();
     document.body.style.overflow = "hidden";
+    closeBtn.focus({ preventScroll: true });
   }
 
   function close() {
-    lb.hidden = true;
-    lbImg.src = "";
-    document.body.style.overflow = "";
+    if (!lb.open) return;
+    lb.close();
+    finishClose();
   }
 
-  // Csak a galérián belül kezeljük a kattintást
+  // Native modal dialogs keep the rest of the page inert.
+  function finishClose() {
+    if (lb.open || !opener) return;
+    lbImg.removeAttribute("src");
+    lbImg.alt = "";
+    document.body.style.overflow = previousOverflow;
+    if (opener?.isConnected && opener.getClientRects().length) {
+      opener.focus({ preventScroll: true });
+    }
+    opener = null;
+  }
+  lb.addEventListener("close", finishClose);
+
   gallery.querySelectorAll(".g-item").forEach(a => {
     a.addEventListener("click", (e) => {
-      // Ha épp el van rejtve szűrés miatt, ne nyisson lightboxot
-      if (a.style.display === "none") return;
-
+      // Keep modified clicks and the original full-size image link working.
+      if (e.ctrlKey || e.metaKey || e.shiftKey || e.altKey || e.button !== 0 ||
+          a.style.display === "none" || typeof lb.showModal !== "function") return;
       e.preventDefault();
-      const img = a.querySelector("img");
-      open(a.getAttribute("href"), img?.alt);
+      open(a);
     });
   });
 
-  closeBtn?.addEventListener("click", close);
-
+  closeBtn.addEventListener("click", close);
   lb.addEventListener("click", (e) => {
     if (e.target === lb) close();
   });
-
-  window.addEventListener("keydown", (e) => {
-    if (!lb.hidden && e.key === "Escape") close();
+  lb.addEventListener("cancel", (e) => {
+    e.preventDefault();
+    close();
+  });
+  // With only one focusable control, Tab and Shift+Tab stay on Close.
+  lb.addEventListener("keydown", (e) => {
+    if (e.key === "Tab") {
+      e.preventDefault();
+      closeBtn.focus({ preventScroll: true });
+    }
   });
 })();
 const burger = document.querySelector('.burger');
