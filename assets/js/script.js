@@ -144,22 +144,56 @@
     }
   });
 })();
-const burger = document.querySelector('.burger');
-const menu = document.querySelector('.menu');
+/* =========================
+   4) MOBILE NAVIGATION
+   ========================= */
+(() => {
+  const burger = document.querySelector('.burger');
+  const menu = document.getElementById('main-menu');
+  if (!burger || !menu) return;
 
-if(burger && menu){
+  // Match the responsive CSS breakpoint exactly.
+  const mobile = window.matchMedia('(max-width: 900px)');
+  const openLabel = burger.getAttribute('aria-label');
+  const closeLabel = burger.dataset.closeLabel || openLabel;
+
+  function setOpen(open) {
+    burger.classList.toggle('open', open);
+    menu.classList.toggle('open', open);
+    burger.setAttribute('aria-expanded', String(open));
+    burger.setAttribute('aria-label', open ? closeLabel : openLabel);
+  }
+
   burger.addEventListener('click', () => {
-    const open = burger.classList.toggle('open');
-    menu.classList.toggle('open');
-    burger.setAttribute('aria-expanded', open);
+    if (mobile.matches) setOpen(!menu.classList.contains('open'));
   });
 
-  // Menü zárása kattintáskor (mobil UX)
-  menu.querySelectorAll('a').forEach(link=>{
-    link.addEventListener('click', ()=>{
-      burger.classList.remove('open');
-      menu.classList.remove('open');
-      burger.setAttribute('aria-expanded','false');
-    });
+  // Close on selection, preserving the link's normal navigation.
+  menu.querySelectorAll('a').forEach(link => {
+    link.addEventListener('click', () => setOpen(false));
   });
-}
+
+  // Escape dismisses the disclosure and returns focus to its toggle.
+  document.addEventListener('keydown', e => {
+    if (e.key !== 'Escape' || e.defaultPrevented || !mobile.matches ||
+        !menu.classList.contains('open')) return;
+    // Do not interfere with a modal gallery dialog's own Escape handling.
+    if (document.querySelector('dialog[open]')) return;
+    e.preventDefault();
+    setOpen(false);
+    burger.focus({ preventScroll: true });
+  });
+
+  // Reset the collapsed state across the mobile/desktop boundary.
+  function onBreakpointChange() {
+    const focusInMenu = menu.contains(document.activeElement);
+    const focusOnToggle = document.activeElement === burger;
+    setOpen(false);
+    if (mobile.matches && focusInMenu) burger.focus({ preventScroll: true });
+    if (!mobile.matches && focusOnToggle) menu.querySelector('a')?.focus({ preventScroll: true });
+  }
+
+  if (mobile.addEventListener) mobile.addEventListener('change', onBreakpointChange);
+  else if (mobile.addListener) mobile.addListener(onBreakpointChange);
+  setOpen(false);
+})();
