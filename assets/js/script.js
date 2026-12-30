@@ -8,27 +8,53 @@
   if(!root) return;
 
   const slides = root.querySelector('.slides');
-
-  // Dotok a slider testvér elemében vannak (parent-en belül)
-  const dotsWrap = root.parentElement?.querySelector('.dots');
-  const dots = dotsWrap ? Array.from(dotsWrap.querySelectorAll('.dot')) : [];
-
+  const controls = root.parentElement?.querySelector('.dots');
+  const toggle = controls?.querySelector('[data-slider-toggle]');
+  const dots = controls ? Array.from(controls.querySelectorAll('.dot')) : [];
   const total = slides ? slides.children.length : 0;
   if(!slides || total === 0) return;
 
+  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
   let i = 0;
+  let timer = null;
 
   function go(n){
     i = (n + total) % total;
     slides.style.transform = `translateX(${-i*100}%)`;
-    dots.forEach((d,idx)=>d.classList.toggle('active', idx===i));
+    dots.forEach((d,idx)=>{
+      d.classList.toggle('active', idx===i);
+      d.setAttribute('aria-current', String(idx===i));
+    });
   }
 
-  dots.forEach((d,idx)=>d.addEventListener('click', ()=>go(idx)));
+  function setPlaying(playing){
+    if(timer !== null) clearInterval(timer);
+    timer = playing && total > 1 ? setInterval(()=>go(i+1), 5000) : null;
+    if(toggle) toggle.textContent = timer === null ? toggle.dataset.resumeLabel : toggle.dataset.pauseLabel;
+  }
 
-  // Autoplay
-  setInterval(()=>go(i+1), 5000);
+  dots.forEach((d,idx)=>{
+    // Manual navigation stops rotation, including when reached by keyboard.
+    d.addEventListener('focus', ()=>setPlaying(false));
+    d.addEventListener('click', ()=>{
+      setPlaying(false);
+      go(idx);
+    });
+  });
+  if(toggle){
+    toggle.hidden = total <= 1;
+    toggle.addEventListener('click', ()=>setPlaying(timer === null));
+  }
+
+  // Changing to reduced motion also stops an already running slideshow.
+  function onMotionChange(e){
+    if(e.matches) setPlaying(false);
+  }
+  if(reducedMotion.addEventListener) reducedMotion.addEventListener('change', onMotionChange);
+  else if(reducedMotion.addListener) reducedMotion.addListener(onMotionChange);
+
   go(0);
+  setPlaying(!reducedMotion.matches);
 })();
 
 
